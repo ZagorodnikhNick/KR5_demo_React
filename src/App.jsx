@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Header from './components/Header.jsx';
 import ProductList from './components/ProductList.jsx';
+import StudyForm from './components/StudyForm.jsx';
 import { products } from './data/products.js';
 
 export default function App() {
@@ -48,6 +49,7 @@ export default function App() {
           </div>
           <ProductList products={visibleProducts} />
         </section>
+        <StudyForm />
       </main>
     </>
   );
