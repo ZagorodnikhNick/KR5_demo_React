@@ -1,8 +1,18 @@
+import { useState } from 'react';
 import Header from './components/Header.jsx';
 import ProductList from './components/ProductList.jsx';
 import { products } from './data/products.js';
 
 export default function App() {
+  // Состояние хранит выбор пользователя. При нажатии React повторно вызывает компонент.
+  const [category, setCategory] = useState('Все');
+  const categories = ['Все', ...new Set(products.map((product) => product.category))];
+
+  // Видимый список вычисляется из исходных данных и state; копия массива в state не нужна.
+  const visibleProducts = category === 'Все'
+    ? products
+    : products.filter((product) => product.category === category);
+
   return (
     <>
       <Header />
@@ -18,8 +28,25 @@ export default function App() {
               <p className="eyebrow">Каталог</p>
               <h2 id="catalog-title">Небольшая подборка</h2>
             </div>
+            <p className="muted" aria-live="polite">Найдено: {visibleProducts.length}</p>
           </div>
-          <ProductList products={products} />
+          <div className="control-panel">
+            <p id="category-label"><strong>Категория</strong></p>
+            <div className="filter-row" role="group" aria-labelledby="category-label">
+              {categories.map((name) => (
+                <button
+                  className="pill"
+                  key={name}
+                  type="button"
+                  aria-pressed={category === name}
+                  onClick={() => setCategory(name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ProductList products={visibleProducts} />
         </section>
       </main>
     </>
