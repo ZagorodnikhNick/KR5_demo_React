@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import ProductList from './components/ProductList.jsx';
 import StudyForm from './components/StudyForm.jsx';
 import { products } from './data/products.js';
+import ProductPage from './pages/ProductPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
-export default function App() {
+function CatalogPage() {
   // Состояние хранит выбор пользователя. При нажатии React повторно вызывает компонент.
   const [category, setCategory] = useState('Все');
   const categories = ['Все', ...new Set(products.map((product) => product.category))];
@@ -15,9 +18,7 @@ export default function App() {
     : products.filter((product) => product.category === category);
 
   return (
-    <>
-      <Header />
-      <main className="shell page">
+    <main className="shell page">
         <section className="intro" aria-labelledby="page-title">
           <p className="eyebrow">Три товара · один компонент карточки</p>
           <h1 id="page-title">Витрина начинается с данных</h1>
@@ -50,7 +51,19 @@ export default function App() {
           <ProductList products={visibleProducts} />
         </section>
         <StudyForm />
-      </main>
+    </main>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<CatalogPage />} />
+        <Route path="/product/:productId" element={<ProductPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </>
   );
 }

@@ -15,6 +15,9 @@ export default function ProductCard({ product }) {
       <h3>{product.title}</h3>
       <p className="product-description">{product.description}</p>
       <p className="product-price">{currency.format(product.price)}</p>
+      <Link className="product-link" to={"/product/" + product.id}>Открыть описание</Link>
     </article>
   );
 }
+import { Link } from 'react-router-dom';
+
