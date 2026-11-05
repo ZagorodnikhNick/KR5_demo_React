@@ -56,7 +56,7 @@ function CatalogPage() {
           </div>
           {status === 'success' && <p className="muted" aria-live="polite">Найдено: {visibleProducts.length}</p>}
         </div>
-        <div className="control-panel">
+        <div className="control-panel api-controls">
           <p id="response-label"><strong>Проверка ответа сервиса</strong></p>
           <div className="filter-row" role="group" aria-labelledby="response-label">
             {[

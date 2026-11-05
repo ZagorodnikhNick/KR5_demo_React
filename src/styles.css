@@ -12,7 +12,7 @@ button { cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #d96838; outline-offset: 3px; }
 
-.shell { width: min(100% - 2rem, 1100px); margin-inline: auto; }
+.shell { width: min(100% - 2rem, 1280px); margin-inline: auto; }
 .site-header { background: #123143; color: #fff; }
 .header-inner { display: flex; align-items: center; gap: 1rem; min-height: 5.5rem; }
 .brand-mark { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: .8rem; background: #df7542; color: #fff; font-weight: 800; }
@@ -20,7 +20,7 @@ a { color: inherit; }
 .eyebrow { margin: 0 0 .35rem; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .site-header .eyebrow { color: #bfd6da; }
 .page { padding-block: 2rem 4rem; }
-.intro { max-width: 760px; padding: clamp(2rem, 5vw, 4rem); margin-bottom: 2.5rem; border-radius: 1.5rem; background: #d9ece7; }
+.intro { width: 100%; padding: clamp(2rem, 5vw, 4rem); margin-bottom: 2.5rem; border-radius: 1.5rem; background: #d9ece7; }
 .intro h1 { margin: .2rem 0 1rem; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.08; }
 .intro p:last-child { max-width: 54ch; font-size: 1.12rem; line-height: 1.6; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
@@ -37,6 +37,8 @@ a { color: inherit; }
 .product-price { margin: auto 0 0; padding-top: .8rem; font-weight: 800; font-size: 1.2rem; }
 .product-link { display: inline-block; margin-top: 1rem; font-weight: 700; text-underline-offset: .18em; }
 .control-panel, .study-form { margin-bottom: 1.3rem; padding: 1.2rem; border: 1px solid #dce5e5; border-radius: 1rem; background: #fff; }
+.api-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.2rem; padding: .85rem 1rem; background: #eaf1ef; }
+.api-controls > p { margin: 0; }
 .filter-row, .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .pill, .action-button { border: 1px solid #476876; border-radius: .55rem; padding: .62rem .9rem; background: #fff; color: #123143; font-weight: 700; }
 .pill[aria-pressed="true"], .action-button { background: #123143; color: #fff; }

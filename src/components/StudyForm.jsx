@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
 
 const STORAGE_KEY = 'm06-demo-list-name';
 
@@ -10,59 +14,89 @@ function readDraft() {
   }
 }
 
-// Это короткая учебная форма, а не форма заказа: данные никуда не отправляются.
+// Компактная учебная форма: она проверяет ввод, но не оформляет заказ и не отправляет данные.
 export default function StudyForm() {
   const [listName, setListName] = useState(readDraft);
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState('');
+  const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
-  const inputRef = useRef(null);
+  const nameRef = useRef(null);
+  const emailRef = useRef(null);
 
-  // localStorage находится вне React. Эффект синхронизирует его с новым состоянием.
+  // В хранилище остаётся только название подборки; контактный адрес не сохраняется.
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, listName);
     } catch {
-      // Недоступное хранилище не должно ломать форму.
+      // Недоступное хранилище не мешает проверке формы.
     }
   }, [listName]);
 
   function handleSubmit(event) {
     event.preventDefault();
-    const trimmed = listName.trim();
-    if (trimmed.length < 3) {
-      setError('Введите не менее трёх символов.');
+    const nextErrors = {};
+    if (listName.trim().length < 3) {
+      nextErrors.listName = 'Введите не менее трёх символов.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = 'Введите корректный адрес электронной почты.';
+    }
+    setErrors(nextErrors);
+
+    if (nextErrors.listName) {
+      nameRef.current?.focus();
       setMessage('');
-      inputRef.current?.focus();
       return;
     }
-    setError('');
-    setMessage('Название прошло учебную проверку. Данные не отправлены.');
+    if (nextErrors.email) {
+      emailRef.current?.focus();
+      setMessage('');
+      return;
+    }
+    setMessage('Поля прошли учебную проверку. Данные не отправлены.');
   }
 
   return (
     <section className="study-form" aria-labelledby="form-title">
-      <p className="eyebrow">Controlled-поле</p>
-      <h2 id="form-title">Название вашей подборки</h2>
-      <p className="muted">Черновик сохраняется в этом браузере и восстанавливается после перезагрузки.</p>
+      <p className="eyebrow">Форма и доступность</p>
+      <h2 id="form-title">Проверка небольшого черновика</h2>
+      <p className="muted">Название сохраняется в этом браузере. E-mail используется только для проверки формата и никуда не передаётся.</p>
       <form onSubmit={handleSubmit} noValidate>
-        <div className="form-field">
-          <label htmlFor="list-name">Название</label>
-          <input
+        <Stack spacing={2} sx={{ maxWidth: 480 }}>
+          <TextField
             id="list-name"
-            ref={inputRef}
+            label="Название подборки"
+            required
+            fullWidth
+            inputRef={nameRef}
             value={listName}
             onChange={(event) => {
               setListName(event.target.value);
-              setError('');
+              setErrors((current) => ({ ...current, listName: '' }));
               setMessage('');
             }}
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? 'list-name-error' : undefined}
+            error={Boolean(errors.listName)}
+            helperText={errors.listName || 'Не менее трёх символов'}
           />
-          {error && <span className="field-error" id="list-name-error">{error}</span>}
-        </div>
-        <button type="submit" className="action-button">Проверить название</button>
-        {message && <p className="notice" role="status">{message}</p>}
+          <TextField
+            id="contact-email"
+            label="Учебный e-mail"
+            type="email"
+            required
+            fullWidth
+            inputRef={emailRef}
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setErrors((current) => ({ ...current, email: '' }));
+              setMessage('');
+            }}
+            error={Boolean(errors.email)}
+            helperText={errors.email || 'Проверяется только формат адреса'}
+          />
+          <Button type="submit" variant="contained">Проверить поля</Button>
+          {message && <Alert severity="success" role="status">{message}</Alert>}
+        </Stack>
       </form>
     </section>
   );
